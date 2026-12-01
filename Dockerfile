@@ -1,6 +1,6 @@
 FROM node:20-slim AS builder
 
-RUN corepack enable pnpm
+RUN corepack enable && corepack prepare pnpm@10.33.0 --activate
 
 WORKDIR /app
 
@@ -15,7 +15,7 @@ RUN pnpm build
 
 FROM node:20-slim
 
-RUN corepack enable pnpm
+RUN corepack enable && corepack prepare pnpm@10.33.0 --activate
 
 WORKDIR /app
 
